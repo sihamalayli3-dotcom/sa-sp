@@ -1,0 +1,394 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+html, body {
+  height: 100%;
+}
+
+/* RTL support */
+html[dir="rtl"] body {
+  direction: rtl;
+}
+
+/* Layout */
+body {
+  background: #ffffff;
+  color: #1a1a1a;
+  line-height: 1.6;
+  padding-top: 60px; /* space for fixed header */
+}
+
+/* Make the page fill the screen so the footer stays down */
+html, body {
+  height: 100%;
+}
+
+.wrapper {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* Header */
+header {
+  background: #143a6f;
+  color: #ffffff;
+  height: 60px;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 999;
+}
+
+.header-content {
+  height: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+}
+
+html[dir="rtl"] nav a {
+  margin-left: 0;
+  margin-right: 20px;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* Language switcher */
+.lang-switcher a {
+  color: #ffffff;
+  text-decoration: none;
+  margin-left: 10px;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+html[dir="rtl"] .lang-switcher a {
+  margin-left: 0;
+  margin-right: 10px;
+}
+
+.lang-switcher a.active {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* ------------------------------------------------------ */
+/* ⭐ FIXED LOGO STRIP — VH ONLY + NO WHITE FLASH         */
+/* ------------------------------------------------------ */
+
+.logo-strip {
+  width: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  padding: 1vh 0;
+}
+
+.top-strip {
+  margin-top: 5vh;
+}
+
+.bottom-strip {
+  margin-bottom: 5vh;
+}
+
+.logo-track {
+  display: inline-flex;
+  white-space: nowrap;
+  align-items: center;
+  white-space: nowrap; 
+  width: max-content;
+}
+
+.top-strip .logo-track {
+  animation: scrollLeft 20s linear infinite;
+}
+
+.bottom-strip .logo-track {
+  animation: scrollRight 20s linear infinite;
+}
+
+/* RTL override */ 
+html[dir="rtl"] .top-strip .logo-track { 
+animation: scrollRight 20s linear infinite; 
+} 
+
+html[dir="rtl"] .bottom-strip .logo-track { 
+animation: scrollLeft 20s linear infinite; 
+}
+
+.logo-strip img {
+  height: 8vh;
+  margin: 0 3vh;
+  opacity: 0.9;
+  filter: grayscale(100%);
+  transition: opacity 0.3s;
+  flex-shrink: 0;
+}
+
+.logo-strip img:hover {
+  opacity: 1;
+}
+
+@keyframes scrollLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes scrollRight {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+html[dir="rtl"] .top-strip .logo-track {
+  animation: scrollRight 20s linear infinite;
+}
+
+html[dir="rtl"] .bottom-strip .logo-track {
+  animation: scrollLeft 20s linear infinite;
+}
+
+/* ------------------------------------------------------ */
+/* END OF FIXED LOGO STRIP                                */
+/* ------------------------------------------------------ */
+
+
+/* HERO SECTION — fills most of the screen */
+.hero {
+  position: relative;
+  min-height: calc(100vh - 48vh); /* header + strips + footer */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+}
+
+.hero-title {
+  font-size: 34px;
+  margin-bottom: 4px;
+  color: #143a6f;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+}
+
+.hero-subtitle {
+  font-size: 15px;
+  margin-top: 4px;
+  color: #143a6f;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.about-section {
+  min-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4vh;
+}
+
+.contact-container {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  min-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2rem, 8vh, 6rem) 2rem;
+  direction: ltr;
+  text-align: left;
+  align-items: flex-start;
+}
+
+/* Arabic only */
+.contact-page.ar .contact-container {
+  direction: rtl;
+  text-align: right;
+}
+
+
+
+/* Footer */
+footer {
+  background: #143a6f;
+  color: #ffffff;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* WhatsApp */
+.whatsapp-float {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 60px;
+  height: 60px;
+  background-color: #25D366;
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  z-index: 1000;
+  text-decoration: none;
+}
+
+.about-page .about-section .container {
+  direction: rtl;
+  text-align: right;
+  padding: 4vh; /* optional but recommended for spacing */
+}
+
+.products-page .products-section {
+  direction: rtl;
+  text-align: right;
+  padding: 4vh;
+}
+
+
+.whatsapp-float:hover {
+  background-color: #1ebe5d;
+}
+
+/* MOBILE FIXES */
+@media (max-width: 600px) {
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  nav a {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  header {
+    height: auto;
+    padding: 8px 0;
+  }
+
+  .header-content {
+    height: auto;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .lang-switcher a {
+    margin: 0 5px;
+    font-size: 14px;
+  }
+
+  .hero {
+    min-height: calc(100vh - 300px);
+  }
+
+  .hero-title {
+    font-size: 26px;
+    margin-bottom: 2px;
+  }
+
+  .hero-subtitle {
+    font-size: 13px;
+    margin-top: 2px;
+  }
+
+  .logo-strip img {
+    height: 50px;
+    margin: 0 14px;
+  }
+
+  .logo-strip {
+    padding: 2px 0;
+  }
+
+  footer {
+    height: 36px;
+  }
+
+  body, html {
+    overflow-x: hidden;
+  }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* PRODUCTS PAGE */
+.products-section {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 20px 0;
+}
+
+.product-box {
+  background: #fff;
+  border-radius: 8px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+  text-decoration: none;
+  color: inherit;
+}
+
+.product-box:hover {
+  transform: translateY(-4px);
+}
+
+.product-box img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
